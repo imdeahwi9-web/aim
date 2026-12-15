@@ -184,7 +184,7 @@ function main(){
  const tg=new T.SphereGeometry(1,32,20),ON=0x3ddc84,OFF=0xff7a1a;const targets=[];const rings=[];
  const ray=new T.Raycaster(),c0=new T.Vector2(0,0);let yaw=0,pitch=0,mouseNDC=null,pressing=false;
  function mk(r){const m=new T.Mesh(tg,new T.MeshStandardMaterial({color:OFF,emissive:0x5a2000,roughness:.35}));m.scale.setScalar(r);scene.add(m);targets.push(m);return m}
- function place(m,mode){const Z=-6.5;for(let i=0;i<30;i++){let x,y;if(mode.id==='multi'){const gx=Math.floor(Math.random()*5),gy=Math.floor(Math.random()*4);x=(gx-2)*1.5;y=1.6+(gy-1.5)*1.05}else{x=(Math.random()*2-1)*mode.zone[0];y=1.75+(Math.random()*2-1)*mode.zone[1]}
+ function place(m,mode){const Z=-6.5;for(let i=0;i<30;i++){let x,y;if(mode.id==='multi'){const gx=Math.floor(Math.random()*5),gy=Math.floor(Math.random()*4);x=(gx-2)*1.5;y=2+(gy-1.5)*.98}else{x=(Math.random()*2-1)*mode.zone[0];y=1.75+(Math.random()*2-1)*mode.zone[1]}
   if(targets.every(o=>o===m||Math.hypot(o.position.x-x,o.position.y-y)>mode.r*3)){m.position.set(x,y,Z);break}}m.userData.born=performance.now()}
  function ring(p,col){const r=new T.Mesh(new T.RingGeometry(.3,.36,32),new T.MeshBasicMaterial({color:col,transparent:true,side:T.DoubleSide}));r.position.copy(p);r.position.z+=.3;scene.add(r);rings.push({r,t:0})}
  function clear(){for(const m of targets)scene.remove(m);targets.length=0}
